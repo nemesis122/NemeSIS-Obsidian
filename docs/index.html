@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NemeSIS Obsidian: your PC as liquid in glass</title>
+<meta name="description" content="A free hardware sidebar for Windows. 66 designs of dark chrome, glass and steel show CPU, GPU, memory, drives and network as living coolant.">
+<meta property="og:title" content="NemeSIS Obsidian"><meta property="og:description" content="Your PC as liquid in glass. 66 designs for Windows.">
+<meta property="og:image" content="https://nemesis122.github.io/NemeSIS-Obsidian/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:Exo;src:url(fonts/Exo2-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-Medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--black:#070809;--plate:#111315;--edge:#2b2e31;--text:#e9ebec;--soft:#a0a6ab;--gold:#eab04a;--water:#3cc3d8;--dock:min(32vh,36vw)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:#3a3e42 #0b0c0d}
+body{background:var(--black);color:var(--text);font:500 17px/1.6 Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Exo,Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px)}
+p{text-wrap:pretty}
+img,video{display:block}
+
+/* the page is a desktop: the sidebar stands docked at its right edge */
+.page{position:relative;z-index:0;margin-right:var(--dock);padding:0 clamp(22px,4.5vw,76px)}
+[hidden]{display:none!important}
+.dock{position:fixed;z-index:5;right:0;top:0;width:var(--dock);height:100vh;height:100dvh;background:#000;overflow:hidden;box-shadow:-1px 0 0 #26292b,-40px 0 90px #000}
+.dock video,.dock img{position:absolute;right:0;top:0;width:100%;height:100%;object-fit:contain;object-position:top}
+.dock .old{animation:leave .45s ease forwards}
+@keyframes leave{to{opacity:0}}
+
+nav{display:flex;align-items:center;gap:12px;height:84px}
+nav img{width:38px;height:38px}
+nav b{font:600 20px Exo,sans-serif;color:var(--gold)}
+nav div{margin-left:auto;display:flex;gap:26px;color:var(--soft);font-size:15px}
+nav div a:hover{color:var(--text)}
+
+.hero{position:relative}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:calc(-1*clamp(22px,4.5vw,76px));width:min(62%,900px);background:url(macro.jpg) 0 0/cover;opacity:.62;-webkit-mask:linear-gradient(90deg,#0000 14%,#000c 72%,#000),linear-gradient(#0000,#000 9%,#000 62%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 14%,#000c 72%,#000),linear-gradient(#0000,#000 9%,#000 62%,#0000);mask-composite:intersect}
+.hero{min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px);display:flex;flex-direction:column;justify-content:center;padding:20px 0 70px}
+h1{font-size:clamp(44px,6.4vw,98px);letter-spacing:-.015em;max-width:9.5em}
+.lead{color:#c3c8cc;font-size:clamp(17px,1.4vw,20px);max-width:33em;margin-top:26px}
+.get{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:38px}
+.btn{display:inline-block;padding:16px 28px;border-radius:7px;font-weight:600;color:#171003;background:linear-gradient(#f3c56d,#d99b33);box-shadow:inset 0 1px 0 #ffe7b4,0 1px 0 #6d4a10}
+.btn:hover{background:linear-gradient(#f8d083,#e2a53d)}
+.get span{color:var(--soft);font-size:15px;max-width:19em;line-height:1.45}
+.now{display:flex;align-items:center;gap:16px;margin-top:clamp(40px,8vh,90px);padding-top:22px;border-top:1px solid var(--edge);max-width:640px}
+.now p{color:var(--soft);font-size:15px;line-height:1.45;flex:1}
+.now strong{display:block;color:var(--text);font:600 20px Exo,sans-serif}
+.now button{width:46px;height:46px;border:1px solid var(--edge);border-radius:7px;background:var(--plate);font-size:20px;flex:none}
+.now button:hover{border-color:var(--gold);color:var(--gold)}
+
+section{padding:clamp(60px,9vh,110px) 0 0}
+section>p{color:#c3c8cc;max-width:37em;margin-top:16px}
+.heat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:38px;border-radius:8px;overflow:hidden;border:1px solid var(--edge)}
+.heat figure{position:relative}
+.heat img{width:100%;height:auto}
+.heat figcaption{position:absolute;left:0;bottom:0;right:0;padding:44px 18px 14px;background:linear-gradient(#0000,#000d);font-weight:600}
+.heat figcaption small{display:block;color:#c3c8cc;font-weight:500;font-size:14px}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pick button{padding:8px 15px;border:1px solid var(--edge);border-radius:6px;color:var(--soft);font-size:15px}
+.pick button:hover{color:var(--text)}
+.pick [aria-pressed=true]{color:#171003;background:var(--gold);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 16px;margin-top:28px}
+.grid button{text-align:left;display:block}
+.grid img{width:100%;aspect-ratio:320/1000;height:auto;border-radius:5px;background:var(--plate);outline:1px solid var(--edge);transition:outline-color .15s}
+.grid button:hover img{outline-color:#8b9298}
+.grid [aria-current=true] img{outline:2px solid var(--gold);outline-offset:2px}
+.grid span{display:block;margin-top:10px;font-size:14.5px;line-height:1.35}
+.grid small{color:var(--soft);font-size:13px}
+
+dl{margin-top:34px;border-top:1px solid var(--edge)}
+dl div{display:grid;grid-template-columns:minmax(150px,14em) 1fr;gap:8px 34px;padding:22px 0;border-bottom:1px solid var(--edge)}
+dt{font:600 19px/1.35 Exo,sans-serif}
+dd{color:#c3c8cc;max-width:38em}
+.wide{margin-top:38px;border:1px solid var(--edge);border-radius:8px;width:100%;height:auto}
+details{border-bottom:1px solid var(--edge)}
+details:first-of-type{margin-top:30px;border-top:1px solid var(--edge)}
+summary{cursor:pointer;padding:20px 34px 20px 0;font:600 19px/1.35 Exo,sans-serif;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:24px;color:var(--gold)}
+[open]>summary::after{content:"\2013"}
+details p{color:#c3c8cc;max-width:40em;padding:0 0 24px}
+.last{padding-bottom:70px}
+.last .get{margin-top:28px}
+footer{border-top:1px solid var(--edge);padding:28px 0 44px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 26px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+dialog{border:0;background:none;margin:auto;max-width:none;max-height:none;padding:0}
+dialog::backdrop{background:#000c}
+dialog video{height:min(88dvh,282vw);width:auto;border-radius:6px}
+dialog button{color:#e9ebec;position:fixed;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:#1b1e20;border:1px solid #44494d;font-size:22px}
+
+@media(max-width:1000px){nav div a:not(:first-child){display:none}}
+@media(max-width:760px){
+ .page{margin-right:0;padding:0 20px}
+ .dock{position:relative;width:min(78vw,340px);height:auto;aspect-ratio:320/1000;margin:0 auto;box-shadow:0 0 0 1px var(--edge);border-radius:6px}
+ .hero{position:relative}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:calc(-1*clamp(22px,4.5vw,76px));width:min(62%,900px);background:url(macro.jpg) 0 0/cover;opacity:.62;-webkit-mask:linear-gradient(90deg,#0000 14%,#000c 72%,#000),linear-gradient(#0000,#000 9%,#000 62%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 14%,#000c 72%,#000),linear-gradient(#0000,#000 9%,#000 62%,#0000);mask-composite:intersect}
+.hero{min-height:0;padding:34px 0 44px}
+ .now{margin-top:44px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:20px 12px}
+ .heat small{display:none!important}.heat figcaption{padding:30px 8px 8px;font-size:14px}.heat img{aspect-ratio:3/4;object-fit:cover;object-position:30% 50%}
+ .hero::before{display:none}
+ dl div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dock .old{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+ <nav><img src="logo.png" alt="" width="38" height="38"><b>NemeSIS Obsidian</b><div><a href="#designs">Designs</a><a href="#features">Features</a><a href="#questions">Questions</a></div></nav>
+ <header class="hero">
+  <h1>Your PC, as liquid in glass.</h1>
+  <p class="lead">A sidebar for Windows that shows processor, graphics card, memory, drives and network as living coolant. The water rises with the load. It turns from blue to amber to red as things get hot.</p>
+  <div class="get"><a class="btn" href="https://github.com/nemesis122/NemeSIS-Obsidian/releases/latest">Download for Windows</a><span>Free for private use. One file, no installation, no account.</span></div>
+  <div class="now"><p><strong id="name">Mainboard Pure</strong><span id="hint">Drawn by the program itself with sample values, from idle to full load and back.</span></p><button id="prev" aria-label="Previous design">&#8592;</button><button id="next" aria-label="Next design">&#8594;</button></div>
+ </header>
+</div>
+<aside class="dock" id="dock" aria-label="The sidebar, filmed in the program"><img src="films/mainboard-pure.jpg" alt="NemeSIS Obsidian, design Mainboard Pure"></aside>
+<div class="page">
+ <section>
+  <h2>You see the heat before you read it</h2>
+  <p>Every tank is a gauge. Its level is the load, its colour is the temperature. One glance at the edge of the screen is enough while you work or play.</p>
+  <div class="heat">
+   <figure><img src="cold.jpg" alt="Blue water, low in the tank" loading="lazy" width="640" height="560"><figcaption>Idle<small>Low and blue</small></figcaption></figure>
+   <figure><img src="warm.jpg" alt="Amber water, high in the tank" loading="lazy" width="640" height="560"><figcaption>Working<small>Higher, turning amber</small></figcaption></figure>
+   <figure><img src="hot.jpg" alt="Red water, tank full" loading="lazy" width="640" height="560"><figcaption>Full load<small>Full and red</small></figcaption></figure>
+  </div>
+ </section>
+ <section id="designs">
+  <h2>66 designs, one dark style</h2>
+  <p>Dark chrome, clear glass, brushed steel and complete watercooled boards. Choose one to see it move.</p>
+  <div class="pick" id="pick" role="group" aria-label="Groups"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section id="features">
+  <h2>What it shows and where it sits</h2>
+  <dl>
+   <div><dt>Live readings</dt><dd>Temperature, load, clock, power and fan speed of processor and graphics card, every core, memory, video memory, drives with read and write speed, and the network.</dd></div>
+   <div><dt>As much as you want</dt><dd>Each sensor has its own switch. Mainboard temperatures, case fans and the graphics unit inside the processor can be added.</dd></div>
+   <div><dt>Any edge, any screen</dt><dd>Right, left, top or bottom, or full screen on a second monitor.</dd></div>
+   <div><dt>On your phone</dt><dd>Scan a code and the sidebar runs in the browser of your phone, inside your own network.</dd></div>
+   <div><dt>Heat alarm</dt><dd>You choose the temperature and how long it may last before the sidebar warns you.</dd></div>
+   <div><dt>Out of the way in games</dt><dd>The animation rests while a game or video fills the monitor. The sidebar can also hide completely.</dd></div>
+  </dl>
+  <img class="wide" src="full.jpg" alt="NemeSIS Obsidian in full screen on a second monitor" loading="lazy" width="1920" height="1080">
+ </section>
+ <section id="questions">
+  <h2>Questions</h2>
+  <details><summary>Is it free?</summary><p>Yes, for private use on your own computers. The program and its designs belong to NemeSIS and may not be copied, changed or offered elsewhere.</p></details>
+  <details><summary>Do I have to install it?</summary><p>No. Unpack the file, start NemeSIS-Obsidian.exe and choose a design. To remove it, delete it.</p></details>
+  <details><summary>Why does it ask for administrator rights?</summary><p>Windows gives processor temperature and power only to programs with administrator rights, and reading them needs the free PawnIO driver. The program offers both. Without them it still shows everything else.</p></details>
+  <details><summary>Does it send any data?</summary><p>No. Your readings stay on your PC. The phone view works only inside your own network, and only after you switch it on.</p></details>
+  <details><summary>How is it different from NemeSIS Sentinel?</summary><p>Sentinel is the big collection with hundreds of designs in many styles. Obsidian has one style, dark metal, glass and water, and only the best designs of it. <a href="https://nemesis122.github.io/NemeSIS-Sentinel/" style="text-decoration:underline">See Sentinel</a></p></details>
+ </section>
+ <section class="last">
+  <h2>Put it on your screen</h2>
+  <div class="get"><a class="btn" href="https://github.com/nemesis122/NemeSIS-Obsidian/releases/latest">Download for Windows</a><span>Windows 10 or 11, 64 bit</span></div>
+ </section>
+ <footer><span>produced by NemeSIS, made with love &#9829;</span><span>&copy; 2026 NemeSIS. All rights reserved.</span><a href="https://github.com/nemesis122/NemeSIS-Obsidian/blob/main/LICENSE">Licence</a><a href="https://github.com/nemesis122/NemeSIS-Obsidian/tree/main/licenses">Third-party licences</a></footer>
+</div>
+<dialog id="big"><button aria-label="Close">&times;</button><video muted loop playsinline></video></dialog>
+<script>
+const D=[["diffusion-chamber","Diffusion Chamber",1,"Machines"],["v-twin","V-Twin",2,"Machines"],["flow-meter","Flow Meter",3,"Machines"],["capillary-bridge","Capillary Bridge",4,"Machines"],["tower-cooler","Tower Cooler",5,"Machines"],["reservoir-spine","Reservoir Spine",6,"Machines"],["twin-porthole","Twin Porthole",7,"Machines"],["meniscus-tank","Meniscus Tank",8,"Machines"],["return-loop","Return Loop",9,"Machines"],["liquid-busbar","Liquid Busbar",10,"Machines"],["prism-trio","Prism Trio",11,"Machines"],["server-flow-cell","Server Flow Cell",12,"Machines"],["cold-plate","Cold Plate",13,"Machines"],["horizontal-loop","Horizontal Loop",14,"Coolant"],["reservoir-rack","Reservoir Rack",15,"Coolant"],["triple-canister","Triple Canister",16,"Coolant"],["twin-columns","Twin Columns",17,"Coolant"],["cryogenic-array","Cryogenic Array",18,"Coolant"],["vapor-vault","Vapor Vault",19,"Coolant"],["tidal-duplex","Tidal Duplex",20,"Coolant"],["chrome-foundry","Chrome Foundry",21,"Coolant"],["pressure-station","Pressure Station",22,"Coolant"],["prism-reservoir","Prism Reservoir",23,"Coolant"],["socket-block","Socket Block",24,"Coolant"],["immersion-slot","Immersion Slot",25,"Coolant"],["manifold-grid","Manifold Grid",26,"Coolant"],["classic-tank-dark","Classic Tank Dark",27,"Crystal"],["classic-tank-chrome","Classic Tank Chrome",28,"Crystal"],["royal-twin","Royal Twin",29,"Crystal"],["reactor-hall","Reactor Hall",30,"Crystal"],["cherenkov","Cherenkov",31,"Crystal"],["smoked-crystal","Smoked Crystal",32,"Crystal"],["black-titanium-vault","Black Titanium Vault",33,"Crystal"],["titanium-porthole","Titanium Porthole",34,"Crystal"],["crystal-edge","Crystal Edge",35,"Crystal"],["u-tube","U-Tube",36,"Crystal"],["diamond","Diamond",37,"Crystal"],["dumbbell","Dumbbell",38,"Crystal"],["hourglass","Hourglass",39,"Crystal"],["spiral-coil","Spiral Coil",40,"Crystal"],["prism","Prism",41,"Crystal"],["lab-flask","Lab Flask",42,"Crystal"],["sphere","Sphere",43,"Crystal"],["hexagon","Hexagon",44,"Crystal"],["twin-tube","Twin Tube",45,"Crystal"],["capsule","Capsule",46,"Crystal"],["octagon","Octagon",47,"Crystal"],["dual-cylinder","Dual Cylinder",48,"Crystal"],["pure-glass","Pure Glass",49,"Crystal"],["black-diamond","Black Diamond",50,"Sovereign"],["sovereign","Sovereign",51,"Sovereign"],["steel-plate","Steel Plate",52,"Steel"],["steel-octagon","Steel Octagon",53,"Steel"],["steel-hexagon","Steel Hexagon",54,"Steel"],["steel-sphere","Steel Sphere",55,"Steel"],["steel-diamond","Steel Diamond",56,"Steel"],["steel-hourglass","Steel Hourglass",57,"Steel"],["steel-prism","Steel Prism",58,"Steel"],["steel-lab-flask","Steel Lab Flask",59,"Steel"],["steel-spiral-coil","Steel Spiral Coil",60,"Steel"],["steel-dumbbell","Steel Dumbbell",61,"Steel"],["steel-capsule","Steel Capsule",62,"Steel"],["mainboard","Mainboard",63,"Boards"],["mainboard-pure","Mainboard Pure",64,"Boards"],["open-case","Open Case",65,"Boards"],["open-case-pure","Open Case Pure",66,"Boards"]];   // id, name, number, group
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, small=matchMedia('(max-width:760px)');
+let at=D.findIndex(d=>d[0]=='mainboard-pure'), group='All';
+function dock(i){
+  at=(i+D.length)%D.length; const [id,name]=D[at], box=$('dock');
+  $('name').textContent=name; [...$('grid').children].forEach(b=>b.setAttribute('aria-current',b.dataset.i==at));
+  const v=document.createElement('video'); v.muted=v.loop=v.playsInline=true; v.autoplay=!calm; v.controls=calm; v.poster='films/'+id+'.jpg'; v.src='films/'+id+'.mp4'; v.setAttribute('aria-label','NemeSIS Obsidian, design '+name);
+  const still=new Image(); still.alt=''; still.src=v.poster;
+  const show=()=>{ if(D[at][0]!=id) return; const old=[...box.children]; box.prepend(v); old.forEach(o=>{o.classList.add('old'); setTimeout(()=>o.remove(),460)}); if(!calm) v.play().catch(()=>{}); };
+  still.decode().then(show,show);
+}
+const groups=['All',...new Set(D.map(d=>d[3]))].map((g,i,a)=>g), order=['All','Boards','Steel','Crystal','Machines','Coolant','Sovereign'].filter(g=>groups.includes(g));
+order.forEach(g=>{ const b=document.createElement('button'), n=g=='All'?D.length:D.filter(d=>d[3]==g).length; b.textContent=g+' '+n; b.setAttribute('aria-pressed',g==group);
+  b.onclick=()=>{ group=g; [...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x==b)); [...$('grid').children].forEach(x=>x.hidden=g!='All'&&D[x.dataset.i][3]!=g); }; $('pick').append(b); });
+D.map((d,i)=>i).sort((a,b)=>order.indexOf(D[a][3])-order.indexOf(D[b][3])||a-b).forEach(i=>{ const [id,name,no,g]=D[i], b=document.createElement('button'); b.dataset.i=i; b.setAttribute('aria-current',i==at);
+  b.innerHTML='<img loading="lazy" width="320" height="1000" alt="" src="designs/'+id+'.webp"><span>'+name+'<br><small>No. '+String(no).padStart(2,'0')+'</small></span>';
+  b.onclick=()=>{ if(small.matches){ const v=$('big').querySelector('video'); v.poster='films/'+id+'.jpg'; v.src='films/'+id+'.mp4'; $('big').showModal(); v.controls=calm; if(!calm) v.play().catch(()=>{}); } else dock(i); }; $('grid').append(b); });
+$('prev').onclick=()=>dock(at-1); $('next').onclick=()=>dock(at+1);
+$('big').onclick=e=>{ if(e.target.tagName!='VIDEO') $('big').close(); }; $('big').addEventListener('close',()=>$('big').querySelector('video').pause());
+dock(at);
+</script>
+</body>
+</html>
