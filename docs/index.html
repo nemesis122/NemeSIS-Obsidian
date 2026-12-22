@@ -51,6 +51,8 @@ h1{font-size:clamp(44px,6.4vw,98px);letter-spacing:-.015em;max-width:9.5em}
 .now p{color:var(--soft);font-size:15px;line-height:1.45;flex:1}
 .now strong{display:block;color:var(--text);font:600 20px Exo,sans-serif}
 .now button{width:46px;height:46px;border:1px solid var(--edge);border-radius:7px;background:var(--plate);font-size:20px;flex:none}
+#play::before{content:"";display:block;width:14px;height:16px;margin:auto;border:solid currentColor;border-width:0 5px}
+#play.off::before{border-color:#0000 #0000 #0000 currentColor;border-width:8px 0 8px 14px;width:0;height:0;transform:translateX(2px)}
 .now button:hover{border-color:var(--gold);color:var(--gold)}
 
 section{padding:clamp(60px,9vh,110px) 0 0}
@@ -117,7 +119,7 @@ dialog button{color:#e9ebec;position:fixed;right:14px;top:14px;width:46px;height
   <h1>Your PC, as liquid in glass.</h1>
   <p class="lead">A sidebar for Windows that shows processor, graphics card, memory, drives and network as living coolant. The water rises with the load. It turns from blue to amber to red as things get hot.</p>
   <div class="get"><a class="btn" href="https://github.com/nemesis122/NemeSIS-Obsidian/releases/latest">Download for Windows</a><span>Free for private use. One file, no installation, no account.</span></div>
-  <div class="now"><p><strong id="name">Mainboard Pure</strong><span id="hint">Drawn by the program itself with sample values, from idle to full load and back.</span></p><button id="prev" aria-label="Previous design">&#8592;</button><button id="next" aria-label="Next design">&#8594;</button></div>
+  <div class="now"><p><strong id="name">Mainboard Pure</strong><span id="hint">Drawn by the program itself with sample values, from idle to full load and back.</span></p><button id="play" aria-label="Pause"></button><button id="prev" aria-label="Previous design">&#8592;</button><button id="next" aria-label="Next design">&#8594;</button></div>
  </header>
 </div>
 <aside class="dock" id="dock" aria-label="The sidebar, filmed in the program"><img src="films/mainboard-pure.jpg" alt="NemeSIS Obsidian, design Mainboard Pure"></aside>
@@ -166,14 +168,15 @@ dialog button{color:#e9ebec;position:fixed;right:14px;top:14px;width:46px;height
 <dialog id="big"><button aria-label="Close">&times;</button><video muted loop playsinline></video></dialog>
 <script>
 const D=[["diffusion-chamber","Diffusion Chamber",1,"Machines"],["v-twin","V-Twin",2,"Machines"],["flow-meter","Flow Meter",3,"Machines"],["capillary-bridge","Capillary Bridge",4,"Machines"],["tower-cooler","Tower Cooler",5,"Machines"],["reservoir-spine","Reservoir Spine",6,"Machines"],["twin-porthole","Twin Porthole",7,"Machines"],["meniscus-tank","Meniscus Tank",8,"Machines"],["return-loop","Return Loop",9,"Machines"],["liquid-busbar","Liquid Busbar",10,"Machines"],["prism-trio","Prism Trio",11,"Machines"],["server-flow-cell","Server Flow Cell",12,"Machines"],["cold-plate","Cold Plate",13,"Machines"],["horizontal-loop","Horizontal Loop",14,"Coolant"],["reservoir-rack","Reservoir Rack",15,"Coolant"],["triple-canister","Triple Canister",16,"Coolant"],["twin-columns","Twin Columns",17,"Coolant"],["cryogenic-array","Cryogenic Array",18,"Coolant"],["vapor-vault","Vapor Vault",19,"Coolant"],["tidal-duplex","Tidal Duplex",20,"Coolant"],["chrome-foundry","Chrome Foundry",21,"Coolant"],["pressure-station","Pressure Station",22,"Coolant"],["prism-reservoir","Prism Reservoir",23,"Coolant"],["socket-block","Socket Block",24,"Coolant"],["immersion-slot","Immersion Slot",25,"Coolant"],["manifold-grid","Manifold Grid",26,"Coolant"],["classic-tank-dark","Classic Tank Dark",27,"Crystal"],["classic-tank-chrome","Classic Tank Chrome",28,"Crystal"],["royal-twin","Royal Twin",29,"Crystal"],["reactor-hall","Reactor Hall",30,"Crystal"],["cherenkov","Cherenkov",31,"Crystal"],["smoked-crystal","Smoked Crystal",32,"Crystal"],["black-titanium-vault","Black Titanium Vault",33,"Crystal"],["titanium-porthole","Titanium Porthole",34,"Crystal"],["crystal-edge","Crystal Edge",35,"Crystal"],["u-tube","U-Tube",36,"Crystal"],["diamond","Diamond",37,"Crystal"],["dumbbell","Dumbbell",38,"Crystal"],["hourglass","Hourglass",39,"Crystal"],["spiral-coil","Spiral Coil",40,"Crystal"],["prism","Prism",41,"Crystal"],["lab-flask","Lab Flask",42,"Crystal"],["sphere","Sphere",43,"Crystal"],["hexagon","Hexagon",44,"Crystal"],["twin-tube","Twin Tube",45,"Crystal"],["capsule","Capsule",46,"Crystal"],["octagon","Octagon",47,"Crystal"],["dual-cylinder","Dual Cylinder",48,"Crystal"],["pure-glass","Pure Glass",49,"Crystal"],["black-diamond","Black Diamond",50,"Sovereign"],["sovereign","Sovereign",51,"Sovereign"],["steel-plate","Steel Plate",52,"Steel"],["steel-octagon","Steel Octagon",53,"Steel"],["steel-hexagon","Steel Hexagon",54,"Steel"],["steel-sphere","Steel Sphere",55,"Steel"],["steel-diamond","Steel Diamond",56,"Steel"],["steel-hourglass","Steel Hourglass",57,"Steel"],["steel-prism","Steel Prism",58,"Steel"],["steel-lab-flask","Steel Lab Flask",59,"Steel"],["steel-spiral-coil","Steel Spiral Coil",60,"Steel"],["steel-dumbbell","Steel Dumbbell",61,"Steel"],["steel-capsule","Steel Capsule",62,"Steel"],["mainboard","Mainboard",63,"Boards"],["mainboard-pure","Mainboard Pure",64,"Boards"],["open-case","Open Case",65,"Boards"],["open-case-pure","Open Case Pure",66,"Boards"]];   // id, name, number, group
-const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, small=matchMedia('(max-width:760px)');
-let at=D.findIndex(d=>d[0]=='mainboard-pure'), group='All';
+const $=i=>document.getElementById(i),  small=matchMedia('(max-width:760px)');
+let at=D.findIndex(d=>d[0]=='mainboard-pure'), group='All', run=!matchMedia('(prefers-reduced-motion:reduce)').matches;   // still at first for visitors who switched animation off
+function state(){ $('play').classList.toggle('off',!run); $('play').setAttribute('aria-label',run?'Pause':'Play'); const v=$('dock').querySelector('video:not(.old)'); if(v) run?v.play().catch(()=>{}):v.pause(); }
 function dock(i){
   at=(i+D.length)%D.length; const [id,name]=D[at], box=$('dock');
   $('name').textContent=name; [...$('grid').children].forEach(b=>b.setAttribute('aria-current',b.dataset.i==at));
-  const v=document.createElement('video'); v.muted=v.loop=v.playsInline=true; v.autoplay=!calm; v.controls=calm; v.poster='films/'+id+'.jpg'; v.src='films/'+id+'.mp4'; v.setAttribute('aria-label','NemeSIS Obsidian, design '+name);
+  const v=document.createElement('video'); v.muted=v.loop=v.playsInline=true; v.autoplay=run; v.poster='films/'+id+'.jpg'; v.src='films/'+id+'.mp4'; v.setAttribute('aria-label','NemeSIS Obsidian, design '+name);
   const still=new Image(); still.alt=''; still.src=v.poster;
-  const show=()=>{ if(D[at][0]!=id) return; const old=[...box.children]; box.prepend(v); old.forEach(o=>{o.classList.add('old'); setTimeout(()=>o.remove(),460)}); if(!calm) v.play().catch(()=>{}); };
+  const show=()=>{ if(D[at][0]!=id) return; const old=[...box.children]; box.prepend(v); old.forEach(o=>{o.classList.add('old'); setTimeout(()=>o.remove(),460)}); state(); };
   still.decode().then(show,show);
 }
 const groups=['All',...new Set(D.map(d=>d[3]))].map((g,i,a)=>g), order=['All','Boards','Steel','Crystal','Machines','Coolant','Sovereign'].filter(g=>groups.includes(g));
@@ -181,7 +184,8 @@ order.forEach(g=>{ const b=document.createElement('button'), n=g=='All'?D.length
   b.onclick=()=>{ group=g; [...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x==b)); [...$('grid').children].forEach(x=>x.hidden=g!='All'&&D[x.dataset.i][3]!=g); }; $('pick').append(b); });
 D.map((d,i)=>i).sort((a,b)=>order.indexOf(D[a][3])-order.indexOf(D[b][3])||a-b).forEach(i=>{ const [id,name,no,g]=D[i], b=document.createElement('button'); b.dataset.i=i; b.setAttribute('aria-current',i==at);
   b.innerHTML='<img loading="lazy" width="320" height="1000" alt="" src="designs/'+id+'.webp"><span>'+name+'<br><small>No. '+String(no).padStart(2,'0')+'</small></span>';
-  b.onclick=()=>{ if(small.matches){ const v=$('big').querySelector('video'); v.poster='films/'+id+'.jpg'; v.src='films/'+id+'.mp4'; $('big').showModal(); v.controls=calm; if(!calm) v.play().catch(()=>{}); } else dock(i); }; $('grid').append(b); });
+  b.onclick=()=>{ if(small.matches){ const v=$('big').querySelector('video'); v.poster='films/'+id+'.jpg'; v.src='films/'+id+'.mp4'; $('big').showModal(); v.play().catch(()=>{}); } else { run=true; dock(i); } }; $('grid').append(b); });
+$('play').onclick=()=>{ run=!run; state(); };
 $('prev').onclick=()=>dock(at-1); $('next').onclick=()=>dock(at+1);
 $('big').onclick=e=>{ if(e.target.tagName!='VIDEO') $('big').close(); }; $('big').addEventListener('close',()=>$('big').querySelector('video').pause());
 dock(at);
