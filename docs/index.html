@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NemeSIS Obsidian: your PC as liquid in glass</title>
-<meta name="description" content="A free hardware sidebar for Windows. 66 designs of dark chrome, glass and steel show CPU, GPU, memory, drives and network as living coolant.">
-<meta property="og:title" content="NemeSIS Obsidian"><meta property="og:description" content="Your PC as liquid in glass. 66 designs for Windows.">
+<meta name="description" content="A free hardware sidebar for Windows. 84 designs of dark chrome, glass and steel show CPU, GPU, memory, drives and network as living coolant.">
+<meta property="og:title" content="NemeSIS Obsidian"><meta property="og:description" content="Your PC as liquid in glass. 84 designs for Windows.">
 <meta property="og:image" content="https://nemesis122.github.io/NemeSIS-Obsidian/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
 <style>
@@ -63,6 +63,10 @@ section>p{color:#c3c8cc;max-width:37em;margin-top:16px}
 .heat figcaption{position:absolute;left:0;bottom:0;right:0;padding:44px 18px 14px;background:linear-gradient(#0000,#000d);font-weight:600}
 .heat figcaption small{display:block;color:#c3c8cc;font-weight:500;font-size:14px}
 
+.tones{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;margin-top:38px}
+.tones img{width:100%;height:auto;border-radius:6px;outline:1px solid var(--edge)}
+.tones figcaption{margin-top:9px;font-weight:600;font-size:15px}
+
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .pick button{padding:8px 15px;border:1px solid var(--edge);border-radius:6px;color:var(--soft);font-size:15px}
 .pick button:hover{color:var(--text)}
@@ -105,6 +109,7 @@ dialog button{color:#e9ebec;position:fixed;right:14px;top:14px;width:46px;height
 .hero{min-height:0;padding:34px 0 44px}
  .now{margin-top:44px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:20px 12px}
+ .tones{grid-template-columns:repeat(2,1fr)}
  .heat small{display:none!important}.heat figcaption{padding:30px 8px 8px;font-size:14px}.heat img{aspect-ratio:3/4;object-fit:cover;object-position:30% 50%}
  .hero::before{display:none}
  dl div{grid-template-columns:1fr}
@@ -134,22 +139,34 @@ dialog button{color:#e9ebec;position:fixed;right:14px;top:14px;width:46px;height
   </div>
  </section>
  <section id="designs">
-  <h2>66 designs, one dark style</h2>
-  <p>Dark chrome, clear glass, brushed steel and complete watercooled boards. Choose one to see it move.</p>
+  <h2>84 designs, one dark style</h2>
+  <p>New: the Clear Panel, eighteen designs with a photographed part beside every reading. Then complete watercooled boards, brushed steel, clear glass and dark chrome. Choose one to see it move.</p>
   <div class="pick" id="pick" role="group" aria-label="Groups"></div>
   <div class="grid" id="grid"></div>
+ </section>
+ <section id="water">
+  <h2>Choose the colour of your water</h2>
+  <p>Six colours for every design with water, and each design remembers its own. Only cool water takes the colour. When it gets hot it still turns amber and red.</p>
+  <div class="tones">
+   <figure><img src="water-original.jpg" alt="Processor and cores with water in Original" loading="lazy" width="640" height="584"><figcaption>Original</figcaption></figure>
+   <figure><img src="water-petrol.jpg" alt="Processor and cores with water in Deep Petrol" loading="lazy" width="640" height="584"><figcaption>Deep Petrol</figcaption></figure>
+   <figure><img src="water-teal.jpg" alt="Processor and cores with water in Ocean Teal" loading="lazy" width="640" height="584"><figcaption>Ocean Teal</figcaption></figure>
+   <figure><img src="water-mercury.jpg" alt="Processor and cores with water in Mercury" loading="lazy" width="640" height="584"><figcaption>Mercury</figcaption></figure>
+   <figure><img src="water-cyan.jpg" alt="Processor and cores with water in Arctic Cyan" loading="lazy" width="640" height="584"><figcaption>Arctic Cyan</figcaption></figure>
+   <figure><img src="water-emerald.jpg" alt="Processor and cores with water in Emerald Green" loading="lazy" width="640" height="584"><figcaption>Emerald Green</figcaption></figure>
+  </div>
  </section>
  <section id="features">
   <h2>What it shows and where it sits</h2>
   <dl>
    <div><dt>Live readings</dt><dd>Temperature, load, clock, power and fan speed of processor and graphics card, every core, memory, video memory, drives with read and write speed, and the network.</dd></div>
-   <div><dt>As much as you want</dt><dd>Each sensor has its own switch. Mainboard temperatures, case fans and the graphics unit inside the processor can be added.</dd></div>
+   <div><dt>As much as you want</dt><dd>Each sensor has its own switch. Mainboard temperatures, case fans and the graphics unit inside the processor can be added; the Clear Panel shows them from the start.</dd></div>
    <div><dt>Any edge, any screen</dt><dd>Right, left, top or bottom, or full screen on a second monitor. A wide sidebar shows two columns.</dd></div>
    <div><dt>On your phone</dt><dd>Scan a code and the sidebar runs in the browser of your phone, inside your own network.</dd></div>
    <div><dt>Heat alarm</dt><dd>You choose the temperature and how long it may last before the sidebar warns you.</dd></div>
    <div><dt>Out of the way in games</dt><dd>The animation rests while a game or video fills the monitor. The sidebar can also hide completely.</dd></div>
   </dl>
-  <img class="wide" src="wide.jpg" alt="Three designs in a wide sidebar with two columns: Royal Twin, Sovereign and Steel Hexagon" loading="lazy" width="1920" height="876">
+  <img class="wide" src="wide.jpg" alt="Three designs in a wide sidebar with two columns: Royal Twin, Sovereign and Steel Hexagon" loading="lazy" width="1920" height="911">
   <img class="wide" src="full.jpg" alt="NemeSIS Obsidian in full screen on a second monitor" loading="lazy" width="1920" height="1080">
  </section>
  <section id="questions">
@@ -168,7 +185,7 @@ dialog button{color:#e9ebec;position:fixed;right:14px;top:14px;width:46px;height
 </div>
 <dialog id="big"><button aria-label="Close">&times;</button><video muted loop playsinline></video></dialog>
 <script>
-const D=[["diffusion-chamber","Diffusion Chamber",1,"Machines"],["v-twin","V-Twin",2,"Machines"],["flow-meter","Flow Meter",3,"Machines"],["capillary-bridge","Capillary Bridge",4,"Machines"],["tower-cooler","Tower Cooler",5,"Machines"],["reservoir-spine","Reservoir Spine",6,"Machines"],["twin-porthole","Twin Porthole",7,"Machines"],["meniscus-tank","Meniscus Tank",8,"Machines"],["return-loop","Return Loop",9,"Machines"],["liquid-busbar","Liquid Busbar",10,"Machines"],["prism-trio","Prism Trio",11,"Machines"],["server-flow-cell","Server Flow Cell",12,"Machines"],["cold-plate","Cold Plate",13,"Machines"],["horizontal-loop","Horizontal Loop",14,"Coolant"],["reservoir-rack","Reservoir Rack",15,"Coolant"],["triple-canister","Triple Canister",16,"Coolant"],["twin-columns","Twin Columns",17,"Coolant"],["cryogenic-array","Cryogenic Array",18,"Coolant"],["vapor-vault","Vapor Vault",19,"Coolant"],["tidal-duplex","Tidal Duplex",20,"Coolant"],["chrome-foundry","Chrome Foundry",21,"Coolant"],["pressure-station","Pressure Station",22,"Coolant"],["prism-reservoir","Prism Reservoir",23,"Coolant"],["socket-block","Socket Block",24,"Coolant"],["immersion-slot","Immersion Slot",25,"Coolant"],["manifold-grid","Manifold Grid",26,"Coolant"],["classic-tank-dark","Classic Tank Dark",27,"Crystal"],["classic-tank-chrome","Classic Tank Chrome",28,"Crystal"],["royal-twin","Royal Twin",29,"Crystal"],["reactor-hall","Reactor Hall",30,"Crystal"],["cherenkov","Cherenkov",31,"Crystal"],["smoked-crystal","Smoked Crystal",32,"Crystal"],["black-titanium-vault","Black Titanium Vault",33,"Crystal"],["titanium-porthole","Titanium Porthole",34,"Crystal"],["crystal-edge","Crystal Edge",35,"Crystal"],["u-tube","U-Tube",36,"Crystal"],["diamond","Diamond",37,"Crystal"],["dumbbell","Dumbbell",38,"Crystal"],["hourglass","Hourglass",39,"Crystal"],["spiral-coil","Spiral Coil",40,"Crystal"],["prism","Prism",41,"Crystal"],["lab-flask","Lab Flask",42,"Crystal"],["sphere","Sphere",43,"Crystal"],["hexagon","Hexagon",44,"Crystal"],["twin-tube","Twin Tube",45,"Crystal"],["capsule","Capsule",46,"Crystal"],["octagon","Octagon",47,"Crystal"],["dual-cylinder","Dual Cylinder",48,"Crystal"],["pure-glass","Pure Glass",49,"Crystal"],["black-diamond","Black Diamond",50,"Sovereign"],["sovereign","Sovereign",51,"Sovereign"],["steel-plate","Steel Plate",52,"Steel"],["steel-octagon","Steel Octagon",53,"Steel"],["steel-hexagon","Steel Hexagon",54,"Steel"],["steel-sphere","Steel Sphere",55,"Steel"],["steel-diamond","Steel Diamond",56,"Steel"],["steel-hourglass","Steel Hourglass",57,"Steel"],["steel-prism","Steel Prism",58,"Steel"],["steel-lab-flask","Steel Lab Flask",59,"Steel"],["steel-spiral-coil","Steel Spiral Coil",60,"Steel"],["steel-dumbbell","Steel Dumbbell",61,"Steel"],["steel-capsule","Steel Capsule",62,"Steel"],["mainboard","Mainboard",63,"Boards"],["mainboard-pure","Mainboard Pure",64,"Boards"],["open-case","Open Case",65,"Boards"],["open-case-pure","Open Case Pure",66,"Boards"]];   // id, name, number, group
+const D=[["diffusion-chamber","Diffusion Chamber",1,"Machines"],["v-twin","V-Twin",2,"Machines"],["flow-meter","Flow Meter",3,"Machines"],["capillary-bridge","Capillary Bridge",4,"Machines"],["tower-cooler","Tower Cooler",5,"Machines"],["reservoir-spine","Reservoir Spine",6,"Machines"],["twin-porthole","Twin Porthole",7,"Machines"],["meniscus-tank","Meniscus Tank",8,"Machines"],["return-loop","Return Loop",9,"Machines"],["liquid-busbar","Liquid Busbar",10,"Machines"],["prism-trio","Prism Trio",11,"Machines"],["server-flow-cell","Server Flow Cell",12,"Machines"],["cold-plate","Cold Plate",13,"Machines"],["horizontal-loop","Horizontal Loop",14,"Coolant"],["reservoir-rack","Reservoir Rack",15,"Coolant"],["triple-canister","Triple Canister",16,"Coolant"],["twin-columns","Twin Columns",17,"Coolant"],["cryogenic-array","Cryogenic Array",18,"Coolant"],["vapor-vault","Vapor Vault",19,"Coolant"],["tidal-duplex","Tidal Duplex",20,"Coolant"],["chrome-foundry","Chrome Foundry",21,"Coolant"],["pressure-station","Pressure Station",22,"Coolant"],["prism-reservoir","Prism Reservoir",23,"Coolant"],["socket-block","Socket Block",24,"Coolant"],["immersion-slot","Immersion Slot",25,"Coolant"],["manifold-grid","Manifold Grid",26,"Coolant"],["classic-tank-dark","Classic Tank Dark",27,"Crystal"],["classic-tank-chrome","Classic Tank Chrome",28,"Crystal"],["royal-twin","Royal Twin",29,"Crystal"],["reactor-hall","Reactor Hall",30,"Crystal"],["cherenkov","Cherenkov",31,"Crystal"],["smoked-crystal","Smoked Crystal",32,"Crystal"],["black-titanium-vault","Black Titanium Vault",33,"Crystal"],["titanium-porthole","Titanium Porthole",34,"Crystal"],["crystal-edge","Crystal Edge",35,"Crystal"],["u-tube","U-Tube",36,"Crystal"],["diamond","Diamond",37,"Crystal"],["dumbbell","Dumbbell",38,"Crystal"],["hourglass","Hourglass",39,"Crystal"],["spiral-coil","Spiral Coil",40,"Crystal"],["prism","Prism",41,"Crystal"],["lab-flask","Lab Flask",42,"Crystal"],["sphere","Sphere",43,"Crystal"],["hexagon","Hexagon",44,"Crystal"],["twin-tube","Twin Tube",45,"Crystal"],["capsule","Capsule",46,"Crystal"],["octagon","Octagon",47,"Crystal"],["dual-cylinder","Dual Cylinder",48,"Crystal"],["pure-glass","Pure Glass",49,"Crystal"],["black-diamond","Black Diamond",50,"Sovereign"],["sovereign","Sovereign",51,"Sovereign"],["steel-plate","Steel Plate",52,"Steel"],["steel-octagon","Steel Octagon",53,"Steel"],["steel-hexagon","Steel Hexagon",54,"Steel"],["steel-sphere","Steel Sphere",55,"Steel"],["steel-diamond","Steel Diamond",56,"Steel"],["steel-hourglass","Steel Hourglass",57,"Steel"],["steel-prism","Steel Prism",58,"Steel"],["steel-lab-flask","Steel Lab Flask",59,"Steel"],["steel-spiral-coil","Steel Spiral Coil",60,"Steel"],["steel-dumbbell","Steel Dumbbell",61,"Steel"],["steel-capsule","Steel Capsule",62,"Steel"],["mainboard","Mainboard",63,"Boards"],["mainboard-pure","Mainboard Pure",64,"Boards"],["open-case","Open Case",65,"Boards"],["open-case-pure","Open Case Pure",66,"Boards"],["clear-liquid-mercury","Liquid Mercury",67,"Clear Panel"],["clear-black-titanium","Black Titanium",68,"Clear Panel"],["clear-invisible-glass","Invisible Glass",69,"Clear Panel"],["clear-hydro-inlet","Hydro Inlet",70,"Clear Panel"],["clear-arc-current","Arc Current",71,"Clear Panel"],["clear-obsidian-lava","Obsidian Lava",72,"Clear Panel"],["clear-sapphire-gauge","Sapphire Gauge",73,"Clear Panel"],["clear-magnetic-ferrofluid","Magnetic Ferrofluid",74,"Clear Panel"],["clear-plasma-reactor","Plasma Reactor",75,"Clear Panel"],["clear-cryogenic-ice","Cryogenic Ice",76,"Clear Panel"],["clear-swiss-mechanical","Swiss Mechanical",77,"Clear Panel"],["clear-forest-falls","Forest Falls",78,"Clear Panel"],["clear-white-air","White Air",79,"Clear Panel"],["clear-amethyst-orbit","Amethyst Orbit",80,"Clear Panel"],["clear-lunar-phase","Lunar Phase",81,"Clear Panel"],["clear-white-water","White Water",82,"Clear Panel"],["clear-white-current","White Current",83,"Clear Panel"],["clear-white-metal","White Metal",84,"Clear Panel"]];   // id, name, number, group
 const $=i=>document.getElementById(i),  small=matchMedia('(max-width:760px)');
 let at=D.findIndex(d=>d[0]=='mainboard-pure'), group='All', run=true;   // the pause button stops the film
 function state(){ $('play').classList.toggle('off',!run); $('play').setAttribute('aria-label',run?'Pause':'Play'); const v=$('dock').querySelector('video:not(.old)'); if(v) run?v.play().catch(()=>{}):v.pause(); }
@@ -180,7 +197,7 @@ function dock(i){
   const show=()=>{ if(D[at][0]!=id) return; const old=[...box.children]; box.prepend(v); old.forEach(o=>{o.classList.add('old'); setTimeout(()=>o.remove(),460)}); state(); };
   still.decode().then(show,show);
 }
-const groups=['All',...new Set(D.map(d=>d[3]))].map((g,i,a)=>g), order=['All','Boards','Steel','Crystal','Machines','Coolant','Sovereign'].filter(g=>groups.includes(g));
+const groups=['All',...new Set(D.map(d=>d[3]))].map((g,i,a)=>g), order=['All','Clear Panel','Boards','Steel','Crystal','Machines','Coolant','Sovereign'].filter(g=>groups.includes(g));
 order.forEach(g=>{ const b=document.createElement('button'), n=g=='All'?D.length:D.filter(d=>d[3]==g).length; b.textContent=g+' '+n; b.setAttribute('aria-pressed',g==group);
   b.onclick=()=>{ group=g; [...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x==b)); [...$('grid').children].forEach(x=>x.hidden=g!='All'&&D[x.dataset.i][3]!=g); }; $('pick').append(b); });
 D.map((d,i)=>i).sort((a,b)=>order.indexOf(D[a][3])-order.indexOf(D[b][3])||a-b).forEach(i=>{ const [id,name,no,g]=D[i], b=document.createElement('button'); b.dataset.i=i; b.setAttribute('aria-current',i==at);

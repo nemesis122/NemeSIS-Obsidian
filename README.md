@@ -1,7 +1,8 @@
 # NemeSIS Obsidian
 
-A sidebar for Windows that shows your PC as liquid in glass: 66 designs of tanks, pumps and coolers in dark chrome,
-clear glass and brushed steel, and complete watercooled boards. The water rises with the load and turns from blue to
+A sidebar for Windows that shows your PC as liquid in glass: 84 designs of tanks, pumps and coolers in dark chrome,
+clear glass and brushed steel, complete watercooled boards, and the Clear Panel with a photographed part beside every
+reading. You choose the colour of the water for every design. The water rises with the load and turns from blue to
 amber to red with the temperature.
 
 **Website:** https://nemesis122.github.io/NemeSIS-Obsidian/
