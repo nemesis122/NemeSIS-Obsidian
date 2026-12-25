@@ -8,6 +8,10 @@ the temperature.
 **Website:** https://nemesis122.github.io/NemeSIS-Obsidian/
 **Download:** https://github.com/nemesis122/NemeSIS-Obsidian/releases/latest
 
+![Eight of the 103 designs: Mainboard Pure, Diffusion Chamber, Diamond, Amber Loop, Open Case, Steel Hexagon, Plasma Reactor and Ice Helix](docs/best.jpg)
+
+Every design in motion: https://nemesis122.github.io/NemeSIS-Obsidian/
+
 - CPU, cores, graphics card, memory, drives and network, plus fans, mainboard and a second graphics card if you want them
 - On the right, left, top or bottom of the screen, or full screen on a second monitor
 - Phone view: the sidebar in the browser of your phone, in your own network
